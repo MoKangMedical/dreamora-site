@@ -26,6 +26,40 @@ html{scroll-padding-top:100px}.site-header{position:sticky;top:0;z-index:35;back
 
 .dream-portal{margin:30px 40px 60px}.dream-portal-heading{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:26px}.dream-portal-heading h2{font-size:clamp(30px,3.6vw,56px);max-width:800px}.dream-portal-heading>p{max-width:320px;color:var(--text);margin:0}.dream-portal figure{margin:0}.dream-portal figure button{display:block;position:relative;width:100%;padding:0;border:0;background:#0c1727;color:white;text-align:left}.dream-portal img{display:block;width:100%;height:auto}.dream-portal button span{position:absolute;right:22px;bottom:22px;padding:12px 16px;background:#0b0b0cbf}.dream-portal figcaption{color:var(--muted);margin-top:12px;font-size:9px}@media(max-width:600px){.dream-portal{margin:25px 20px 45px}.dream-portal-heading{display:block}.dream-portal-heading>p{margin-top:18px;font-size:14px}.dream-portal button span{right:10px;bottom:10px;padding:8px;font-size:8px}}
 
+/* World-model concept: an illustrative experience loop, not a capability claim. */
+.world-model{margin:48px 0 62px;padding:38px 30px 30px;border:1px solid #d4d8e4;background:linear-gradient(145deg,#f8f8fb,#e9ecf5)}
+.world-model-heading{display:grid;grid-template-columns:1fr 1.05fr;gap:7%;align-items:end;margin-bottom:32px}
+.world-model-heading .eyebrow{margin-bottom:14px}
+.world-model-heading h3{max-width:600px;font-size:clamp(28px,3vw,42px);line-height:1.15}
+.world-model-heading>div:last-child>p{margin:12px 0 0;color:#555a67;font-size:14px;line-height:1.8}
+.world-model-status{display:inline-block;padding:5px 8px;border:1px solid #9ca8dc;color:#2a45ff;font-size:9px}
+.world-model-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;list-style:none;padding:0;margin:0}
+.world-model-step{position:relative;min-width:0;min-height:252px;padding:18px 16px 20px;border:1px solid #d9dce6;background:#fff;display:flex;flex-direction:column}
+.world-model-step:not(:last-child)::after{content:'→';position:absolute;right:-19px;top:48%;z-index:1;color:var(--blue);font-size:20px;line-height:1}
+.world-model-step-meta{display:flex;align-items:center;gap:9px;color:#777e8e;font-size:8px;line-height:1.5;letter-spacing:.02em}
+.world-model-index{color:var(--blue);font-size:10px}
+.world-model-step h4{margin:17px 0 10px;font-size:20px;font-weight:400;letter-spacing:-.03em;line-height:1.25}
+.world-model-step p{margin:0;color:#565b67;font-size:12px;line-height:1.75}
+.world-model-step.is-sleep{background:#171b2b;border-color:#171b2b;color:#fff}
+.world-model-step.is-sleep .world-model-step-meta{color:#c0c5d9}
+.world-model-step.is-sleep .world-model-index{color:#aebaff}
+.world-model-step.is-sleep h4{margin-top:8px;color:#fff}
+.world-model-step.is-sleep p{color:#d1d4df}
+.world-model-time{display:flex;align-items:baseline;gap:3px;margin:11px 0 0;color:#fff}
+.world-model-time strong{font-size:43px;font-weight:400;letter-spacing:-.06em;line-height:1}
+.world-model-time>span{font:13px var(--mono);color:#c0c5d9}
+.world-model-time small{margin-left:7px;color:#c0c5d9;font-size:9px;line-height:1.4}
+.world-model-loop{display:flex;align-items:center;gap:12px;padding:17px 0 18px;border-bottom:1px solid #cfd3df}
+.world-model-loop>span{color:var(--blue);font-size:24px;line-height:1}
+.world-model-loop p{margin:0;color:#555a67;font-size:12px;line-height:1.7}
+.world-model-evaluation{display:grid;grid-template-columns:.8fr 1.2fr;gap:18px;margin-top:19px}
+.world-model-evaluation article{padding:14px 16px;background:#ffffffa8;border:1px solid #d9dce6}
+.world-model-evaluation article>span{color:#6e7586;font-size:9px}
+.world-model-evaluation article p{margin:7px 0 0;color:#30333d;font-size:12px;line-height:1.7}
+.world-model-limit{margin:17px 0 0;padding-left:12px;border-left:2px solid #8493dc;color:#707583;font-size:11px;line-height:1.8}
+@media(max-width:1000px){.world-model{padding:30px 24px}.world-model-heading{grid-template-columns:1fr;gap:18px}.world-model-flow{grid-template-columns:1fr;gap:18px}.world-model-step{min-height:0;padding:19px 20px 21px}.world-model-step:not(:last-child)::after{content:'↓';right:50%;top:auto;bottom:-19px}.world-model-step h4{margin:12px 0 8px}.world-model-evaluation{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.world-model{margin:38px 0 46px;padding:24px 18px}.world-model-heading h3{font-size:30px}.world-model-heading>div:last-child>p{font-size:13px}.world-model-flow{gap:16px}.world-model-step{padding:17px 16px 18px}.world-model-step:not(:last-child)::after{bottom:-18px}.world-model-step-meta{font-size:7px}.world-model-evaluation{grid-template-columns:1fr;gap:10px}.world-model-loop{align-items:flex-start}.world-model-loop p{font-size:11px}.world-model-limit{font-size:10px}}
+
 /* One idea across preparation, sleep research and waking reflection. */
 .dream-blueprint{background:var(--bg)}.blueprint-heading{display:grid;grid-template-columns:1.25fr 1fr;gap:8%;align-items:end;margin-bottom:52px}.blueprint-heading>p{max-width:540px;color:var(--text);margin:0;line-height:1.8}.blueprint-heading h2{max-width:760px}.blueprint-topics{border-top:1px solid #bfc3ce}.blueprint-topics details{border-bottom:1px solid #cdd0d9}.blueprint-topics summary{display:flex;align-items:center;gap:24px;padding:26px 0;cursor:pointer;list-style:none}.blueprint-topics summary::-webkit-details-marker{display:none}.blueprint-topics summary>.mono:first-child{color:var(--blue);min-width:26px}.blueprint-topics h3{font-size:clamp(23px,2.4vw,35px);letter-spacing:-.035em;line-height:1.2}.blueprint-status{margin-left:auto;color:#74747c}.blueprint-plus{width:20px;height:20px;position:relative;margin-left:16px;flex:0 0 20px}.blueprint-plus:before,.blueprint-plus:after{content:'';position:absolute;left:2px;top:9px;width:16px;height:1px;background:var(--ink)}.blueprint-plus:after{transform:rotate(90deg)}.blueprint-topics details[open] .blueprint-plus:after{transform:rotate(0)}.blueprint-topics summary:focus-visible{outline:3px solid var(--blue);outline-offset:5px}.blueprint-body{display:grid;grid-template-columns:1fr 1.15fr;gap:6%;padding:12px 0 42px}.blueprint-body figure{margin:0;align-self:start}.blueprint-body img{display:block;width:100%;height:auto;aspect-ratio:1.32;object-fit:cover}.blueprint-body figcaption{font-size:9px;color:#74747c;margin-top:12px;line-height:1.7}.blueprint-body h4{font-size:clamp(23px,2.3vw,34px);font-weight:400;letter-spacing:-.035em;line-height:1.3;margin:0 0 25px}.blueprint-body ol{list-style:none;padding:0;margin:0}.blueprint-body li{display:grid;grid-template-columns:105px 1fr;gap:18px;padding:15px 0;border-top:1px solid #d8dbe3}.blueprint-body li>span{color:var(--blue);padding-top:3px}.blueprint-body li p{font-size:15px;line-height:1.8;color:var(--text);margin:0}.blueprint-note{font-size:12px;line-height:1.8;color:#74747c;margin:22px 0 0}.blueprint-boundary{display:flex;gap:40px;justify-content:space-between;margin-top:28px;align-items:start}.blueprint-boundary p{font-size:12px;line-height:1.9;color:#74747c;max-width:920px;margin:0}.blueprint-boundary a{color:var(--blue);white-space:nowrap}
 @media(max-width:900px){.blueprint-heading{grid-template-columns:1fr;gap:24px}.blueprint-heading>p{max-width:100%}.blueprint-body{grid-template-columns:1fr;gap:28px}.blueprint-body img{aspect-ratio:1.8}.blueprint-status{font-size:9px}.blueprint-topics summary{gap:14px}.blueprint-plus{margin-left:0}.blueprint-boundary{flex-direction:column;gap:18px}}@media(max-width:550px){.blueprint-heading{margin-bottom:30px}.blueprint-topics summary{padding:22px 0}.blueprint-status{display:none}.blueprint-plus{margin-left:auto}.blueprint-body img{aspect-ratio:1.4}.blueprint-body li{grid-template-columns:1fr;gap:8px}.blueprint-body li p{font-size:14px}.blueprint-boundary p{font-size:11px}}

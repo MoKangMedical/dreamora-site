@@ -11,7 +11,41 @@ const copy={
  {name:'The bedside environment',title:'Let the preparation extend to your bedside.',image:'universe',alt:'Original concept artwork of a resting adult, bedside device and scene interface',steps:['Explore how bedside light, sound and scene content might organize the period before sleep.','Treat a sleep-sensing lamp as a separate product concept, first evaluating the usefulness and accuracy of environmental and night-activity information.','Review morning records alongside your experience, then adjust your light, soundscape and content preferences.'],note:'The lamp is a research concept, not an addition promised with current packages. It does not establish lucid-dream detection, sleep diagnosis or automatic ultrasound triggering.'}]}
 };
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const worldModelCopy={
+ zh:{
+  eyebrow:'世界模型 / 一晚睡眠中的体验延展',title:'让一个世界，连接梦前、梦中与梦后。',
+  lead:'以世界模型组织场景、角色与叙事规则，再把睡前选择、自然睡眠和醒后回顾连起来。设计目标是在不额外占用睡眠时间、不增加使用负担的前提下，探索更丰富的主观体验。',
+  status:'体验愿景 · 待验证假设',steps:[
+   {label:'构建 · WORLD MODEL',title:'设定世界',body:'整理本人选择的场景、角色、关系与世界规则。它是创作蓝图，不是对梦境内容的精确写入。'},
+   {label:'梦前 · CHOOSE',title:'睡前选择',body:'自愿选择是否接触主题；体验流程不设置夜间任务，也不默认叫醒。'},
+   {label:'梦中 · SLEEP WINDOW',title:'自然睡眠',time:'≈8',timeUnit:'h',timeNote:'睡眠窗口示意',body:'以一晚原有睡眠为探索窗口。8小时仅作图示参考，不是对所有人的固定目标。'},
+   {label:'梦中 · EXPERIENCE',title:'梦境体验',body:'主题线索可能被梦境吸收，也可能没有明显影响；情节与清醒梦不能保证或精确控制。'},
+   {label:'梦后 · REFLECT',title:'醒后回顾',body:'本人自愿报告并确认，选择哪些内容进入下一版世界设定。'}
+  ],loop:'下一次：只延续已确认的场景、偏好和故事材料；是否会在梦里延续仍需研究。',
+  goalTitle:'体验目标',goal:'更丰富的主观体验；不额外挤占或人为中断睡眠。',
+  measureTitle:'需要验证',measure:'睡眠连续性与时长 · 次日警觉和疲劳 · 主观负担与不适 · 自主退出。',
+  limit:'“不会疲劳、没有负担”目前是设计目标与研究终点，不是已证实结论。8小时仅为睡眠窗口示意，不代表梦境主观体验可覆盖整整8小时。'
+ },
+ en:{
+  eyebrow:'WORLD MODEL / EXPERIENCE ACROSS A NIGHT',title:'One world, connected before, during and after sleep.',
+  lead:'A world model organizes settings, characters and story rules, then links pre-sleep choices with natural sleep and waking reflection. The design goal is to explore richer subjective experiences without taking extra time from sleep or adding burden.',
+  status:'Experience vision · hypothesis to test',steps:[
+   {label:'BUILD · WORLD MODEL',title:'Set the world',body:'Organize settings, characters, relationships and rules chosen by the person. This is a creative blueprint, not precise writing of dream content.'},
+   {label:'BEFORE · CHOOSE',title:'Choose before sleep',body:'The person chooses whether to engage with a theme. No nighttime tasks or default wake-ups are built into this experience concept.'},
+   {label:'DURING · SLEEP WINDOW',title:'Natural sleep',time:'≈8',timeUnit:'h',timeNote:'Illustrative sleep window',body:'Use one existing night of sleep as the exploration window. Eight hours is illustrative, not a fixed target for everyone.'},
+   {label:'DURING · EXPERIENCE',title:'Dream experience',body:'A theme cue might be incorporated into a dream or have no noticeable effect. Plot and lucid dreaming cannot be guaranteed or precisely controlled.'},
+   {label:'AFTER · REFLECT',title:'Reflect after waking',body:'The person may voluntarily report and confirm what to include in the next version of the world.'}
+  ],loop:'Next time: carry forward only confirmed settings, preferences and story material. Whether these continue in a dream requires research.',
+  goalTitle:'Experience goal',goal:'Explore richer subjective experience without taking extra time from, or deliberately interrupting, sleep.',
+  measureTitle:'What must be tested',measure:'Sleep continuity and duration · Next-day alertness and fatigue · Subjective burden and discomfort · Voluntary stopping.',
+  limit:'“No fatigue” and “no burden” are design goals and research outcomes, not established findings. Eight hours illustrates a sleep window; it does not mean subjective dream experience lasts for all eight hours.'
+ }
+};
+function worldModelMarkup(lang='zh'){
+ const c=worldModelCopy[lang==='en'?'en':'zh'];
+ return `<div class="world-model" aria-labelledby="world-model-title"><div class="world-model-heading"><div><p class="eyebrow">${esc(c.eyebrow)}</p><h3 id="world-model-title">${esc(c.title)}</h3></div><div><span class="world-model-status mono">${esc(c.status)}</span><p>${esc(c.lead)}</p></div></div><ol class="world-model-flow" aria-label="${esc(c.title)}">${c.steps.map((step,i)=>`<li class="world-model-step ${i===2?'is-sleep':''}"><div class="world-model-step-meta"><span class="world-model-index mono">0${i+1}</span><span class="mono">${esc(step.label)}</span></div>${step.time?`<div class="world-model-time"><strong>${esc(step.time)}</strong><span>${esc(step.timeUnit)}</span><small>${esc(step.timeNote)}</small></div>`:''}<h4>${esc(step.title)}</h4><p>${esc(step.body)}</p></li>`).join('')}</ol><div class="world-model-loop"><span aria-hidden="true">↶</span><p>${esc(c.loop)}</p></div><div class="world-model-evaluation"><article><span class="mono">${esc(c.goalTitle)}</span><p>${esc(c.goal)}</p></article><article><span class="mono">${esc(c.measureTitle)}</span><p>${esc(c.measure)}</p></article></div><p class="world-model-limit">${esc(c.limit)}</p></div>`;
+}
 export function blueprintMarkup(lang='zh'){
  const c=copy[lang==='en'?'en':'zh'];
- return `<section class="dream-blueprint section" id="dream-blueprint" aria-labelledby="blueprint-title"><div class="blueprint-heading"><div><p class="eyebrow">${esc(c.eyebrow)}</p><h2 id="blueprint-title">${esc(c.heading).replace('，','，<br>')}</h2></div><p>${esc(c.lead)}</p></div><div class="blueprint-topics">${c.items.map((v,i)=>`<details name="dream-blueprint-topic" ${i===0?'open':''}><summary><span class="mono">0${i+1}</span><h3>${esc(v.name)}</h3><span class="blueprint-status mono">${esc(c.status)}</span><span class="blueprint-plus" aria-hidden="true"></span></summary><div class="blueprint-body"><figure><img src="./assets/${v.image}.webp" alt="${esc(v.alt)}" loading="lazy" width="1536" height="1024"><figcaption class="mono">${esc(c.imageNote)}</figcaption></figure><div><h4>${esc(v.title)}</h4><ol>${v.steps.map((step,j)=>`<li><span class="mono">${esc(c.phases[j])}</span><p>${esc(step)}</p></li>`).join('')}</ol><p class="blueprint-note">${esc(v.note)}</p></div></div></details>`).join('')}</div><div class="blueprint-boundary"><p>${esc(c.boundary)}</p><a href="#science" class="text-link mono">${esc(c.more)} ↗</a></div></section>`;
+ return `<section class="dream-blueprint section" id="dream-blueprint" aria-labelledby="blueprint-title"><div class="blueprint-heading"><div><p class="eyebrow">${esc(c.eyebrow)}</p><h2 id="blueprint-title">${esc(c.heading).replace('，','，<br>')}</h2></div><p>${esc(c.lead)}</p></div>${worldModelMarkup(lang)}<div class="blueprint-topics">${c.items.map((v,i)=>`<details name="dream-blueprint-topic" ${i===0?'open':''}><summary><span class="mono">0${i+1}</span><h3>${esc(v.name)}</h3><span class="blueprint-status mono">${esc(c.status)}</span><span class="blueprint-plus" aria-hidden="true"></span></summary><div class="blueprint-body"><figure><img src="./assets/${v.image}.webp" alt="${esc(v.alt)}" loading="lazy" width="1536" height="1024"><figcaption class="mono">${esc(c.imageNote)}</figcaption></figure><div><h4>${esc(v.title)}</h4><ol>${v.steps.map((step,j)=>`<li><span class="mono">${esc(c.phases[j])}</span><p>${esc(step)}</p></li>`).join('')}</ol><p class="blueprint-note">${esc(v.note)}</p></div></div></details>`).join('')}</div><div class="blueprint-boundary"><p>${esc(c.boundary)}</p><a href="#science" class="text-link mono">${esc(c.more)} ↗</a></div></section>`;
 }
