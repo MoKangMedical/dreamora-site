@@ -14,31 +14,31 @@ const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const worldModelCopy={
  zh:{
   eyebrow:'世界模型 / 一晚睡眠中的体验延展',title:'让一个世界，连接梦前、梦中与梦后。',
-  lead:'以世界模型组织场景、角色与叙事规则，再把睡前选择、自然睡眠和醒后回顾连起来。设计目标是在不额外占用睡眠时间、不增加使用负担的前提下，探索更丰富的主观体验。',
+  lead:'以世界模型组织场景、角色与叙事规则，再把睡前选择、自然睡眠和醒后回顾连起来。设计目标是在不额外占用睡眠时间、不增加使用负担的前提下，探索梦境叙事能否更丰富、更连贯，或带来更长的主观时间感。',
   status:'体验愿景 · 待验证假设',steps:[
    {label:'构建 · WORLD MODEL',title:'设定世界',body:'整理本人选择的场景、角色、关系与世界规则。它是创作蓝图，不是对梦境内容的精确写入。'},
    {label:'梦前 · CHOOSE',title:'睡前选择',body:'自愿选择是否接触主题；体验流程不设置夜间任务，也不默认叫醒。'},
    {label:'梦中 · SLEEP WINDOW',title:'自然睡眠',time:'≈8',timeUnit:'h',timeNote:'睡眠窗口示意',body:'以一晚原有睡眠为探索窗口。8小时仅作图示参考，不是对所有人的固定目标。'},
-   {label:'梦中 · EXPERIENCE',title:'梦境体验',body:'主题线索可能被梦境吸收，也可能没有明显影响；情节与清醒梦不能保证或精确控制。'},
+   {label:'梦中 · EXPERIENCE',title:'梦境体验',body:'主题线索可能被梦境吸收，也可能没有明显影响。故事连续性与主观时间感是否能延展，都是待验证问题；不能保证入梦或精确控制情节。'},
    {label:'梦后 · REFLECT',title:'醒后回顾',body:'本人自愿报告并确认，选择哪些内容进入下一版世界设定。'}
   ],loop:'下一次：只延续已确认的场景、偏好和故事材料；是否会在梦里延续仍需研究。',
-  goalTitle:'体验目标',goal:'更丰富的主观体验；不额外挤占或人为中断睡眠。',
-  measureTitle:'需要验证',measure:'睡眠连续性与时长 · 次日警觉和疲劳 · 主观负担与不适 · 自主退出。',
-  limit:'“不会疲劳、没有负担”目前是设计目标与研究终点，不是已证实结论。8小时仅为睡眠窗口示意，不代表梦境主观体验可覆盖整整8小时。'
+  goalTitle:'体验目标',goal:'在约8小时的原有睡眠窗口中，探索更丰富、更连贯、可能更有延展感的主观体验；不挤占睡眠。',
+  measureTitle:'需要验证',measure:'梦境主观时间感与叙事连贯性 · 睡眠连续性与时长 · 次日警觉和疲劳 · 主观负担与不适 · 自主退出。',
+  limit:'主观时间感能否延展，以及“不会疲劳、没有负担”，目前都是设计假设与研究终点，不是已证实结论。8小时仅为睡眠窗口示意，不代表梦境主观体验可覆盖整整8小时。'
  },
  en:{
   eyebrow:'WORLD MODEL / EXPERIENCE ACROSS A NIGHT',title:'One world, connected before, during and after sleep.',
-  lead:'A world model organizes settings, characters and story rules, then links pre-sleep choices with natural sleep and waking reflection. The design goal is to explore richer subjective experiences without taking extra time from sleep or adding burden.',
+  lead:'A world model organizes settings, characters and story rules, then links pre-sleep choices with natural sleep and waking reflection. The design goal is to explore whether dream narratives could feel richer, more continuous or subjectively longer without taking extra time from sleep or adding burden.',
   status:'Experience vision · hypothesis to test',steps:[
    {label:'BUILD · WORLD MODEL',title:'Set the world',body:'Organize settings, characters, relationships and rules chosen by the person. This is a creative blueprint, not precise writing of dream content.'},
    {label:'BEFORE · CHOOSE',title:'Choose before sleep',body:'The person chooses whether to engage with a theme. No nighttime tasks or default wake-ups are built into this experience concept.'},
    {label:'DURING · SLEEP WINDOW',title:'Natural sleep',time:'≈8',timeUnit:'h',timeNote:'Illustrative sleep window',body:'Use one existing night of sleep as the exploration window. Eight hours is illustrative, not a fixed target for everyone.'},
-   {label:'DURING · EXPERIENCE',title:'Dream experience',body:'A theme cue might be incorporated into a dream or have no noticeable effect. Plot and lucid dreaming cannot be guaranteed or precisely controlled.'},
+   {label:'DURING · EXPERIENCE',title:'Dream experience',body:'A theme cue might be incorporated into a dream or have no noticeable effect. Whether narrative continuity or subjective time can be extended remains an open question; plots cannot be guaranteed or precisely controlled.'},
    {label:'AFTER · REFLECT',title:'Reflect after waking',body:'The person may voluntarily report and confirm what to include in the next version of the world.'}
   ],loop:'Next time: carry forward only confirmed settings, preferences and story material. Whether these continue in a dream requires research.',
-  goalTitle:'Experience goal',goal:'Explore richer subjective experience without taking extra time from, or deliberately interrupting, sleep.',
-  measureTitle:'What must be tested',measure:'Sleep continuity and duration · Next-day alertness and fatigue · Subjective burden and discomfort · Voluntary stopping.',
-  limit:'“No fatigue” and “no burden” are design goals and research outcomes, not established findings. Eight hours illustrates a sleep window; it does not mean subjective dream experience lasts for all eight hours.'
+  goalTitle:'Experience goal',goal:'Explore richer, more continuous and potentially more extended subjective experience within an existing sleep window of about eight hours, without taking time from sleep.',
+  measureTitle:'What must be tested',measure:'Subjective dream-time and narrative continuity · Sleep continuity and duration · Next-day alertness and fatigue · Subjective burden and discomfort · Voluntary stopping.',
+  limit:'Whether subjective time can be extended, and whether there is no fatigue or burden, are hypotheses and research outcomes, not established findings. Eight hours illustrates a sleep window; it does not mean subjective dream experience lasts for all eight hours.'
  }
 };
 function worldModelMarkup(lang='zh'){
