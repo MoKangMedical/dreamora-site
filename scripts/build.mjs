@@ -22,3 +22,4 @@ for(const lang of ['zh','en']){
 console.log('Built bilingual static site → dist (Chinese prerender + complete English switch).');
 
 for(const name of ['app.js','render.mjs','interactive.mjs','references.mjs','principle.mjs','products.mjs','dream-theory.mjs','blueprint.mjs']){const url=new URL('dist/'+name,root);const js=await readFile(url,'utf8');await writeFile(url,js.replace(/from '(\.\/[^']+\.(?:mjs|js))'/g,(_,p)=>`from '${p}?v=${version}'`));}
+await import('./details.mjs');
