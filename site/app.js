@@ -8,18 +8,71 @@ let lastTrigger;
 let mediaCleanup=()=>{};
 let interactiveCleanup=()=>{};
 let syncVideos=()=>{};
+const rates={filter:'all',order:'default',selected:new Set()};
+const viewKey='dremuvo-price-view';
+if(location.hash==='#pricing'){
+ try{
+  const saved=JSON.parse(sessionStorage.getItem(viewKey));
+  if(saved && ['all','hardware','annual','bundle','selected'].includes(saved.filter)){
+   rates.selected=new Set(saved.selected);
+   rates.filter=saved.filter;
+   rates.order=saved.order;
+  }
+ }catch{}
+}
+function setupPricing(){
+ const root=document.querySelector('#pricing');
+ const list=root.querySelector('.rate-list'), rows=[...list.children];
+ const filters=[...root.querySelectorAll('[data-filter]')], sort=root.querySelector('select');
+ const en=lang==='en';
+ function refresh(){
+  const count=rates.selected.size;
+  if(!count && rates.filter==='selected')rates.filter='all';
+  filters.forEach(b=>{
+   b.setAttribute('aria-pressed',b.dataset.filter===rates.filter);
+   if(b.dataset.filter==='selected'){
+    b.disabled=!count;
+    b.textContent=(en?'Selected':'只看已选')+' ('+count+')';
+   }
+  });
+  sort.value=rates.order;
+  const ordered=rows.slice();
+  if(rates.order!=='default')ordered.sort((a,b)=>(a.dataset.amount-b.dataset.amount)*(rates.order==='asc'?1:-1));
+  if(ordered.some((r,i)=>r!==list.children[i])) list.append(...ordered);
+  let shown=0;
+  rows.forEach(r=>{
+   const picked=rates.selected.has(r.dataset.name);
+   r.querySelector('input').checked=picked;
+   r.hidden=rates.filter==='selected'?!picked:rates.filter!=='all'&&rates.filter!==r.dataset.category;
+   if(!r.hidden)shown++;
+  });
+  root.querySelector('[role=status]').textContent=en?shown+' of '+rows.length+' · Select items to compare': '显示 '+shown+' / '+rows.length+' 项 · 勾选后可只看已选产品';
+  try{sessionStorage.setItem(viewKey,JSON.stringify({...rates,selected:[...rates.selected]}))}catch{}
+ }
+ filters.forEach(b=>b.onclick=()=>{rates.filter=b.dataset.filter;refresh()});
+ sort.onchange=()=>{rates.order=sort.value;refresh()};
+ rows.forEach(r=>r.querySelector('input').onchange=e=>{
+  if(e.target.checked)rates.selected.add(r.dataset.name);
+  else rates.selected.delete(r.dataset.name);
+  refresh();
+ });
+ root.querySelector('[data-reset]').onclick=()=>{rates.selected.clear();rates.filter='all';rates.order='default';refresh()};
+ refresh();
+}
 function update(){
  mediaCleanup();
  interactiveCleanup();
  const c=content[lang];
  app.innerHTML=render(c,lang);
+ setupPricing();
  document.documentElement.lang=c.lang;
  document.title=c.title;
  document.querySelector('meta[name="description"]').content=c.description;
  document.querySelector('#language').addEventListener('click',()=>{
+  const pricing=document.querySelector('#pricing').getBoundingClientRect();
   const y=scrollY;lang=lang==='zh'?'en':'zh';
   const url=new URL(location.href);url.searchParams.set('lang',lang);history.replaceState(null,'',url);
-  update();scrollTo({top:y,behavior:'instant'});document.querySelector('#language').focus({preventScroll:true});
+  update();scrollTo({top:pricing.top<innerHeight && pricing.bottom>0?document.querySelector("#pricing").getBoundingClientRect().top+scrollY-pricing.top:y,behavior:'instant'});document.querySelector('#language').focus({preventScroll:true});
  });
  const motion=document.querySelector('.motion');
  function motionState(){document.body.classList.toggle('paused',paused);motion.setAttribute('aria-pressed',String(paused));motion.setAttribute('aria-label',paused?c.motion.play:c.motion.pause);motion.textContent=paused?'▷':'Ⅱ';syncVideos();}
@@ -58,7 +111,7 @@ function setupVideos(){
  reduced.addEventListener('change',mediaChanged);document.addEventListener('visibilitychange',mediaChanged);
  mediaCleanup=()=>{observer.disconnect();bindings.forEach(([video,paint])=>{video.pause();video.removeEventListener('play',paint);video.removeEventListener('pause',paint)});reduced.removeEventListener('change',mediaChanged);document.removeEventListener('visibilitychange',mediaChanged);syncVideos=()=>{};};
 }
-function setBar(){document.querySelector('.bottom-bar')?.classList.toggle('visible',scrollY>450)}
+function setBar(){document.querySelector('.bottom-bar')?.classList.toggle('visible',scrollY>450 && document.querySelector('#pricing').getBoundingClientRect().top>innerHeight)}
 addEventListener('scroll',setBar,{passive:true});
 update();
 // Resolve an initial deep link after fonts settle and the prerender is hydrated.
