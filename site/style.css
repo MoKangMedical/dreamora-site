@@ -119,3 +119,20 @@ html{scroll-padding-top:100px}.site-header{position:sticky;top:0;z-index:35;back
 #pricing .rate-end a{color:#a9d4ff}
 #pricing :focus-visible{outline:2px solid #94ceff;outline-offset:2px}
 @media(max-width:800px){#pricing .rate-row{grid-template-columns:1fr auto}#pricing .rate-row img{display:none}#pricing .rate-tools div{gap:6px}#pricing button,#pricing select{padding:7px 11px;font-size:14px}#pricing .rate-meta{gap:2px;font-size:12px}#pricing .rate-entry label{min-width:32px}#pricing .rate-row{padding-right:0;font-size:15px}}
+
+.films{padding:clamp(32px,5vw,86px) 5vw;scroll-margin-top:96px}
+.films h2{font-size:clamp(34px,4.7vw,78px);letter-spacing:-.035em;margin:18px 0}
+.films p:not(.eyebrow){color:#c1cbd8;line-height:1.65;font-size:16px;max-width:840px}
+.film-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;margin-top:36px}
+.film-grid article{scroll-margin-top:110px}
+.film-grid video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#091322;border-radius:16px;margin-bottom:22px}
+.film-grid video::cue{font-size:94%;background:#050912d9;color:white}
+.film-grid small{color:#99cdff;font:14px monospace}
+.film-grid h3{font-size:clamp(24px,2.1vw,40px);margin:12px 0;letter-spacing:-.02em}
+.film-cues{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0}
+.film-cues button{background:#172432;color:#e3f1ff;border:1px solid #456078;border-radius:28px;padding:10px 13px;min-height:44px;font-size:14px;cursor:pointer}
+.film-cues button:hover,.film-cues button:focus-visible{color:#0b1520;background:#b8ddff}
+.film-grid a,.film-grid summary{cursor:pointer;color:#add5ff;font-size:16px}
+.film-grid details p{margin:12px 0}
+.hero-links{flex-wrap:wrap}
+@media(max-width:860px){.film-grid{grid-template-columns:1fr;gap:46px}.films{scroll-margin-top:120px}}

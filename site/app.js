@@ -65,6 +65,16 @@ function update(){
  const c=content[lang];
  app.innerHTML=render(c,lang);
  setupPricing();
+ const films=[...document.querySelectorAll('.films video')];
+ for(const video of films){
+  const card=video.closest('article');
+  video.addEventListener('play',()=>films.forEach(other=>{if(other!==video)other.pause()}));
+  card.querySelectorAll('[data-time]').forEach(b=>b.onclick=()=>{
+   video.currentTime=Number(b.dataset.time);
+   video.play().catch(()=>video.focus());
+   if(video.getBoundingClientRect().top<100)video.scrollIntoView({block:'center'});
+  });
+ }
  document.documentElement.lang=c.lang;
  document.title=c.title;
  document.querySelector('meta[name="description"]').content=c.description;
@@ -111,7 +121,10 @@ function setupVideos(){
  reduced.addEventListener('change',mediaChanged);document.addEventListener('visibilitychange',mediaChanged);
  mediaCleanup=()=>{observer.disconnect();bindings.forEach(([video,paint])=>{video.pause();video.removeEventListener('play',paint);video.removeEventListener('pause',paint)});reduced.removeEventListener('change',mediaChanged);document.removeEventListener('visibilitychange',mediaChanged);syncVideos=()=>{};};
 }
-function setBar(){document.querySelector('.bottom-bar')?.classList.toggle('visible',scrollY>450 && document.querySelector('#pricing').getBoundingClientRect().top>innerHeight)}
+function setBar(){
+ const filmBox=document.querySelector('#films')?.getBoundingClientRect();
+ const readingFilms=filmBox && filmBox.top<innerHeight && filmBox.bottom>0;
+ document.querySelector('.bottom-bar')?.classList.toggle('visible',!readingFilms && scrollY>450 && document.querySelector('#pricing').getBoundingClientRect().top>innerHeight)}
 addEventListener('scroll',setBar,{passive:true});
 update();
 // Resolve an initial deep link after fonts settle and the prerender is hydrated.
